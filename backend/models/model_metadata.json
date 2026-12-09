@@ -1,0 +1,46 @@
+{
+    "model_name": "LogisticRegression",
+    "best_params": {
+        "C": 0.01,
+        "class_weight": {
+            "0": 1,
+            "1": 10
+        },
+        "solver": "lbfgs"
+    },
+    "raw_input_features": [
+        "gender",
+        "age",
+        "hypertension",
+        "heart_disease",
+        "ever_married",
+        "work_type",
+        "Residence_type",
+        "avg_glucose_level",
+        "bmi",
+        "smoking_status"
+    ],
+    "engineered_features": [
+        "age_group",
+        "bmi_category",
+        "high_glucose",
+        "comorbidity_count"
+    ],
+    "bmi_cap": 60.0,
+    "decision_threshold": 0.5,
+    "risk_bands": {
+        "low": "< 0.30",
+        "moderate": "0.30 - 0.59",
+        "high": ">= 0.60"
+    },
+    "training_records": 4087,
+    "test_records": 1022,
+    "test_metrics": {
+        "accuracy": 0.843,
+        "precision": 0.201,
+        "recall": 0.74,
+        "f1_score": 0.316,
+        "roc_auc": 0.837,
+        "pr_auc": 0.243
+    }
+}
