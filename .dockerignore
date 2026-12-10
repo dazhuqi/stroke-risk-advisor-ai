@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+.idea
+.vscode
+.env
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints
+notebooks/
+data/
+report/
+mongo_data/
+backend/chroma_db/
+backend/scripts/rag_eval_results.json
