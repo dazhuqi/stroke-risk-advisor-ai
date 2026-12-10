@@ -187,6 +187,54 @@ def build_rag_pipeline(
 
 
 @lru_cache(maxsize=1)
+def get_retrieval_pipeline() -> Pipeline:
+    document_store = get_document_store()
+    if document_store.count_documents() == 0:
+        raise RuntimeError(
+            "Chroma vector store is empty. Run `python backend/scripts/index_docs.py` first."
+        )
+    text_embedder = SentenceTransformersTextEmbedder(
+        model=EMBEDDING_MODEL,
+        progress_bar=False,
+    )
+    retriever = ChromaEmbeddingRetriever(
+        document_store=document_store,
+        top_k=RAG_TOP_K,
+    )
+    retrieval = Pipeline()
+    retrieval.add_component("text_embedder", text_embedder)
+    retrieval.add_component("retriever", retriever)
+    retrieval.connect("text_embedder.embedding", "retriever.query_embedding")
+    return retrieval
+
+
+def retrieve_guidelines(question: str, top_k: int | None = None) -> dict[str, Any]:
+    """Retrieve grounded guideline passages directly from Chroma without an extra nested LLM call."""
+    retrieval = get_retrieval_pipeline()
+    inputs: dict[str, Any] = {"text_embedder": {"text": question}}
+    if top_k is not None:
+        inputs["retriever"] = {"top_k": top_k}
+
+    result = retrieval.run(inputs)
+    retrieved_docs = result["retriever"]["documents"]
+
+    passages = [
+        {
+            "source": str(doc.meta.get("source", "unknown")),
+            "page": int(doc.meta.get("page", 0)),
+            "cosine_distance": round(float(doc.score), 4) if doc.score is not None else None,
+            "content": doc.content.strip(),
+        }
+        for doc in retrieved_docs
+    ]
+
+    return {
+        "question": question,
+        "passages": passages,
+    }
+
+
+@lru_cache(maxsize=1)
 def get_rag_pipeline() -> Pipeline:
     document_store = get_document_store()
     if document_store.count_documents() == 0:
