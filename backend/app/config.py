@@ -16,7 +16,7 @@ METADATA_PATH = Path(os.getenv("METADATA_PATH", BACKEND_DIR / "models" / "model_
 
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 CHROMA_COLLECTION = "stroke_guidelines"
-RAG_TOP_K = int(os.getenv("RAG_TOP_K", "4"))
+RAG_TOP_K = int(os.getenv("RAG_TOP_K", "6"))
 
 GEMINI_MODELS = [
     "gemini-3.8-flash",
