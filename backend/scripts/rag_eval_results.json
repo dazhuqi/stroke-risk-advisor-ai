@@ -1,0 +1,317 @@
+{
+  "llm_only_vs_rag_demo": {
+    "question": "According to the MOH Malaysia ischaemic stroke guideline, what are the key recommendations for acute ischaemic stroke assessment or thrombolysis?",
+    "llm_only_answer": "Based on the **Ministry of Health (MOH) Malaysia Clinical Practice Guidelines (CPG) on the Management of Ischaemic Stroke** (3rd Edition, 2020), the key recommendations for acute assessment and intravenous thrombolysis are outlined below:\n\n---\n\n### **1. Acute Assessment and Pre-Hospital Care**\n* **Rapid Recognition and Triage:**\n  * Use validated screening tools such as the **FAST** (Face, Arm, Speech, Time) score to identify suspected stroke patients in pre-hospital and triage settings.\n  * Patients presenting with suspected acute stroke within the thrombolysis window should be triaged with the highest priority (e.g., Red Zone / Stroke Code activation) to minimize in-hospital delays.\n* **Immediate Bedside Tests:**\n  * **Point-of-care capillary blood glucose** must be checked immediately to rule out and correct hypoglycaemia (a common stroke mimic).\n* **Clinical Evaluation:**\n  * Baseline neurological deficit should be quantified rapidly using a standardized scale, predominantly the **National Institutes of Health Stroke Scale (NIHSS)**.\n* **Urgent Brain Imaging:**\n  * Non-contrast Brain CT (NCCT) or Brain MRI must be performed urgently to exclude intracranial haemorrhage (ICH) and identify early ischaemic changes.\n* **Time Targets:**\n  * **Door-to-imaging time:** Ideally within **25 minutes** (reported within 45 minutes).\n  * **Door-to-needle (DTN) time:** Aim for **$\\le$ 60 minutes** (with optimal target $\\le$ 45 minutes) from hospital arrival.\n\n---\n\n### **2. Intravenous Thrombolysis (IV rt-PA)**\n* **Agent and Dosage:**\n  * **Alteplase (recombinant tissue plasminogen activator, rt-PA)** is the recommended thrombolytic agent.\n  * Dose: **0.9 mg/kg** body weight (maximum total dose: **90 mg**).\n  * Administration: **10%** of the total dose is given as an intravenous bolus over 1 minute; the remaining **90%** is infused over 60 minutes.\n* **Time Window:**\n  * Recommended within **4.5 hours** of symptom onset (or time last known well).\n  * Treatment should be initiated as early as possible within this window, as the benefit is strongly time-dependent.\n\n---\n\n### **3. Blood Pressure Management Around Thrombolysis**\n* **Prior to Thrombolysis:**\n  * Blood pressure must be lowered to **< 185/110 mmHg** before starting Alteplase.\n  * Antihypertensive agents used typically include IV labetalol or IV nicardipine.\n* **During and After Thrombolysis:**\n  * Blood pressure must be maintained at **< 180/105 mmHg** for at least the first 24 hours post-infusion to minimize the risk of symptomatic intracranial haemorrhage.\n\n---\n\n### **4. Major Contraindications for IV Thrombolysis**\n* **Haemorrhage / Structural Risk:**\n  * Evidence of intracranial haemorrhage (ICH) on acute neuroimaging.\n  * Previous history of ICH or intracranial vascular malformations/aneurysm.\n  * Clinical presentation suggestive of subarachnoid haemorrhage.\n* **Coagulopathy / Bleeding Diathesis:**\n  * Platelet count **< 100,000/mm³**.\n  * Current use of oral anticoagulants with elevated INR (INR > 1.7) or elevated PT.\n  * Use of direct oral anticoagulants (DOACs) within the last 48 hours (unless specific reversal agents are available or drug levels are normal/undetectable).\n* **Recent Events:**\n  * Major surgery or serious non-head trauma within the previous 14 days.\n  * Recent intracranial or intraspinal surgery or head trauma within the past 3 months.\n  * Active internal bleeding or active gastrointestinal bleeding within the past 21 days.\n\n---\n\n### **5. Post-Thrombolysis Care and Monitoring**\n* **Setting:** Patients should be admitted to a dedicated **Acute Stroke Unit (ASU)** or high-dependency/intensive care area with trained staff.\n* **Monitoring:**\n  * Frequent neurological checks (NIHSS) and vital signs (every 15 minutes for 2 hours, then every 30 minutes for 6 hours, then hourly for 16 hours).\n* **Antithrombotics Delay:**\n  * Antiplatelets (e.g., aspirin) and anticoagulants should be **withheld for 24 hours** post-thrombolysis.\n  * A repeat Brain CT (or MRI) is recommended at 24 hours to exclude secondary haemorrhage before initiating antiplatelet therapy.\n\n---\n\n### **6. Endovascular Thrombectomy (EVT)**\n* For patients with an acute ischaemic stroke due to a **large vessel occlusion (LVO)** in the anterior circulation:\n  * EVT is recommended within **6 hours** of symptom onset.\n  * IV thrombolysis should **not** be delayed while awaiting EVT; eligible patients should receive both (bridging therapy).\n  * Selected patients presenting between 6 and 24 hours may be considered for EVT based on advanced perfusion imaging (e.g., DAWN or DEFUSE-3 criteria).",
+    "rag_answer": "Based on the MOH Malaysia Clinical Practice Guideline (CPG) for Ischaemic Stroke (2020), the key recommendations for acute ischaemic stroke assessment and thrombolysis include:\n\n### **Initial Clinical Assessment and Diagnosis**\n* **General Diagnosis:** The diagnosis of stroke is established by evaluating and analysing information from a thorough history, physical examination, and selected diagnostic tests [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 18].\n* **Neurological Examination:** A full neurological examination—including the patient’s conscious level and tests of higher mental function—is mandatory [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 18].\n* **Emergency Department (ED) Evaluation:** All patients presenting to an ED with suspected acute stroke must receive immediate clinical evaluation and investigations to establish the diagnosis and determine eligibility for intravenous thrombolytic therapy and/or endovascular treatment (EVT) [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Screening Tools:** Clinical screening tools such as FAST or BE-FAST can be beneficially used by ED staff to identify stroke [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Initial ED Stabilization:** ED staff should rapidly evaluate airway, breathing, and circulation (ABC) and manage them accordingly [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Blood Glucose:** All patients with suspected acute stroke should have their blood glucose concentration checked upon arrival at the ED, and hypoglycaemia must be corrected immediately [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Stroke Severity Assessment:** A standardized stroke severity scale, such as the National Institutes of Health Stroke Scale (NIHSS), should be used to assess stroke severity in the ED [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Swallowing & Physiological Management:** Patients should have swallowing ability screened as early as possible after arrival [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70]. Supplemental oxygen should only be given if oxygen saturation drops below 95%, and blood pressure (hypotension/hypertension) should be identified and managed appropriately [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70].\n\n---\n\n### **Imaging and Thrombolysis Recommendations**\n* **Rapid Transport Window:** Stroke patients from pre-hospital care (PHC) with positive signs of stroke within the 4.5-hour time window for medical thrombolytic therapy should be rapidly transported to an acute stroke-ready hospital [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 72].\n* **Immediate Neuroimaging:** All patients with suspected stroke who are candidates for intravenous thrombolysis and/or EVT should undergo at least a CT scan immediately; all other suspected stroke patients should receive an urgent CT-brain [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72]. In most cases, a non-contrast CT (NCCT) brain provides the necessary information for acute management decisions [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70].\n* **Qualified Interpretation:** Interpretation of acute stroke imaging for thrombolysis decisions should only be performed by healthcare professionals who have received appropriate training [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].",
+    "rag_sources": [
+      {
+        "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+        "page": 11,
+        "cosine_distance": 0.256,
+        "excerpt": "11\nType of Study\n Systematicreview andmeta-analysis\n Randomisedcontrolled studies\n Cohortstudies\nTarget Group:\nThese guidelines are developed for all healthcare providers involved in the management of\nischaemicstrokein adults.\nTarget Population:\nTheseguidel"
+      },
+      {
+        "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+        "page": 8,
+        "cosine_distance": 0.2577,
+        "excerpt": "8\nRationale\nAcute ischaemic stroke continues to be a major cause of morbidity and is currently the third leading\ncause of mortality in Malaysia. With current advancement, timely intervention, and early reperfusion\neither via medical thrombolysis or endovascula"
+      },
+      {
+        "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+        "page": 18,
+        "cosine_distance": 0.2906,
+        "excerpt": "18\nKEY RECOMMENDATIONS OF STROKE CPG 2020\nChapter 1: Epidemiology, Definition and Classification Of Stroke\n1. Stroke is a majorcause of mortality and morbidity, and in Malaysia, stroke is the third leading cause\nof mortality.\n2. Ischaemic stroke is the most co"
+      },
+      {
+        "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+        "page": 123,
+        "cosine_distance": 0.3043,
+        "excerpt": "123\nQUALITY ASSURANCE\nStrokeCareQualityMeasurestoMonitorforHospitalsprovidingThrombolysisand/orThrombectomy\nServices in Malaysia 1-11\nStroke Care Quality Minimal measures\n1 PercentageofIschemic Stroke(IS)patientsreceiving IVThrombolytic therapy (IVrt-PA),<35 m"
+      },
+      {
+        "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+        "page": 72,
+        "cosine_distance": 0.3074,
+        "excerpt": "72\nAll strokepatients from PHC with positive signs of strokewithin the\n4.5-hour timewindow for medical thrombolytic therapy should be\ntransported rapidly toan acute strokeready hospital.\nTitrated dose of oxygenshould be delivered to strokepatients with\nanoxyge"
+      },
+      {
+        "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+        "page": 70,
+        "cosine_distance": 0.3146,
+        "excerpt": "70\n7.2 Emergency Department Management\n7.2.1 ED Evaluation\nRecommendation: All patients presenting to an ED with suspected acute stroke must have\nimmediate clinical evaluation and investigations to establish the diagnosis and to determine the\neligibilityforint"
+      }
+    ]
+  },
+  "evaluations": [
+    {
+      "id": "Q1",
+      "type": "in_domain",
+      "target_topic": "Lifestyle & medical prevention (CDC Preventing Stroke)",
+      "question": "What lifestyle habits and medical conditions should be managed to help prevent a stroke?",
+      "answer": "Based on the provided documents, stroke prevention involves managing specific lifestyle habits and medical conditions:\n\n### **Lifestyle Habits to Manage**\n* **Healthy Diet:** Eat plenty of fresh fruits and vegetables (aiming for at least five servings daily), leafy greens, and foods high in fiber [CDC_Preventing_Stroke.pdf, Page 1], [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 55]. Reduce intake of saturated fats, trans fats, dietary cholesterol, sugars, and salt/sodium [CDC_Preventing_Stroke.pdf, Page 1], [WHO_Stroke_Fact_Sheet.pdf, Page 3]. Specific recommended diets include the DASH diet (to reduce blood pressure) and a Mediterranean diet (supplemented with nuts and olive oil) [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 55].\n* **Physical Activity:** Avoid physical inactivity by engaging in regular exercise, aiming for more than 30 minutes per day or at least 150 minutes of moderate-intensity exercise per week [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19, Page 55].\n* **Weight Management:** Maintain a healthy weight and body mass index (BMI), as having overweight or obesity increases stroke risk [CDC_Preventing_Stroke.pdf, Page 1], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* **Tobacco Use:** Reduce tobacco use and avoid or limit exposure to second-hand smoke [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* **Alcohol Intake:** Limit alcohol consumption, avoid heavy drinking, or limit intake to less than 1 drink per day [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 55].\n* **Environmental & Hormone Considerations:** Improve indoor and outdoor air quality and reduce lead exposure [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19]. Additionally, oestrogen-based hormone replacement therapy (HRT) is not recommended for primary stroke prevention [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 55].\n\n---\n\n### **Medical Conditions to Manage**\n* **High Blood Pressure (Hypertension):** Effectively control high systolic blood pressure through lifestyle adjustments and appropriate antihypertensive medications [CDC_Preventing_Stroke.pdf, Page 1, Page 2], [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* **High Cholesterol / Dyslipidaemia:** Control cholesterol levels through diet and lipid-lowering therapies or medications [CDC_Preventing_Stroke.pdf, Page 1, Page 2], [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* **Diabetes and High Blood Glucose:** Monitor blood sugar levels regularly and maintain glycaemic control with lifestyle changes and prescribed medication [CDC_Preventing_Stroke.pdf, Page 2], [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* **Heart Disease & Arrhythmias:** Treat conditions such as coronary artery disease, atrial fibrillation (irregular heartbeat), and cardio-embolism with medical therapies, anticoagulants, antiplatelets, or surgery [CDC_Preventing_Stroke.pdf, Page 2], [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* **Vascular Conditions:** Assess and manage carotid artery stenosis (including revascularization when clinically indicated) and atherosclerotic cardiovascular disease [WHO_Stroke_Fact_Sheet.pdf, Page 3], [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19, Page 55].\n* **Kidney Function:** Manage low estimated glomerular filtration rate (eGFR) [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* **Medication Adherence:** Strictly follow doctor instructions when taking prescribed medications for heart disease, cholesterol, blood pressure, or diabetes [CDC_Preventing_Stroke.pdf, Page 2].",
+      "sources": [
+        {
+          "source": "CDC_Preventing_Stroke.pdf",
+          "page": 1,
+          "cosine_distance": 0.2726,
+          "excerpt": "Preventing Stroke\nKEY POINTS\nYou can help prevent stroke by making healthy lifestyle choices.\nTalk with your doctor about steps you can take to lower your risk for stroke.\nOverview\nMany strokes can be prevented through healthy lifestyle changes and working wit"
+        },
+        {
+          "source": "CDC_Preventing_Stroke.pdf",
+          "page": 2,
+          "cosine_distance": 0.3011,
+          "excerpt": "that you get tested. If you have diabetes, check your blood sugar\nlevels regularly.\nTalk with your health care team about treatment options. Your doctor may recommend certain lifestyle changes, such as getting more physical\nactivity or choosing healthier foods"
+        },
+        {
+          "source": "WHO_Stroke_Fact_Sheet.pdf",
+          "page": 3,
+          "cosine_distance": 0.302,
+          "excerpt": "In the case of haemorrhagic stroke, management includes action to control blood pressure;\nintensive care in a specialized stroke unit; and possibly surgical intervention.\nAdmission to a specialist stroke unit with rehabilitation services enhances outcomes and\n"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 19,
+          "cosine_distance": 0.3316,
+          "excerpt": "19\nChapter 5: Prevention of Stroke\n1. Stroke is a preventable disease and may be attributed to modifiable and non-modifiable risk factors.\n2. Modifiable risk factors are the focus of primary prevention and can be clustered into three main\ngroups i.e.\na) Lifest"
+        },
+        {
+          "source": "ASA_Preventing_Stroke_Discussion_Guide.pdf",
+          "page": 1,
+          "cosine_distance": 0.3639,
+          "excerpt": "Discussion starter questions: 1. Do you know someone who has survived a stroke?\n2. How can you recognize a stroke when it happens? 3. What is a stroke?\n4. What are the different types of strokes?\n5. Why is timing so important when responding to and treating st"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 55,
+          "cosine_distance": 0.3679,
+          "excerpt": "55\nPost-menopausal\nHormone Replacement\nTherapy\nOestrogen based HRT is not recommended forprimary\nstrokeprevention. II B\nAlcohol Avoidheavy alcohol consumption or limit to < 1drink\nper day.\nNew recommendation\nII-2 B\nPhysical Activity Physical activity (occupati"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "type": "in_domain",
+      "target_topic": "Blood pressure & preventable stroke facts (CDC Vital Signs 2017)",
+      "question": "What proportion of strokes are preventable and why is blood pressure control critical?",
+      "answer": "Based on the provided documents:\n\n### Proportion of strokes that are preventable\nThe provided documents do not state the exact numerical proportion or percentage of strokes that are preventable (this specific figure is not mentioned in the text). However, the documents note the following:\n* Stroke is broadly identified as a preventable disease [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* \"Many\" stroke deaths are preventable [CDC_Vital_Signs_Stroke_2017.pdf, Page 2].\n* \"Most of the stroke burden is attributable to 10 modifiable risk factors,\" which includes high blood pressure [WHO_Stroke_Fact_Sheet.pdf, Page 1].\n\n---\n\n### Why blood pressure control is critical\nBlood pressure control is critical because high blood pressure is a major modifiable risk factor, and controlling it significantly lowers stroke risk:\n* **Substantial risk reduction:** Reduction in blood pressure reduces both first-ever and recurrent strokes by 40% [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 50].\n* **Consistent benefit across BP levels:** Lowering systolic blood pressure by 10 mmHg reduces stroke risk by approximately one-third, regardless of baseline blood pressure levels [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 50].\n* **Benefit in diabetics:** Lowering systolic blood pressure to 120 mmHg or below in diabetic patients with hypertension leads to a significant reduction in stroke incidence [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 50].\n* **Benefit in the very elderly:** Treating hypertension in individuals over 80 years of age reduces stroke risk [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 22, Page 50].",
+      "sources": [
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 19,
+          "cosine_distance": 0.3788,
+          "excerpt": "19\nChapter 5: Prevention of Stroke\n1. Stroke is a preventable disease and may be attributed to modifiable and non-modifiable risk factors.\n2. Modifiable risk factors are the focus of primary prevention and can be clustered into three main\ngroups i.e.\na) Lifest"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 22,
+          "cosine_distance": 0.3852,
+          "excerpt": "22\nRECOMMENDATIONS SUMMARY OF STROKE CPG 2020\nChapter 5: Primary Prevention of Stroke\nTable 5.2: Primary Prevention and Management of Risk Factors\nFactors Recommendations Level of Evidence Grade\nHypertension Self-BP monitoring is recommended for all hypertensi"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 50,
+          "cosine_distance": 0.3855,
+          "excerpt": "patients compared to the\nnon-intensivegroup.\nLarge randomized controlled trials and meta-analyses have confirmed that reduction in blood\npressurereducesfirst everand recurrentstrokeby40%.30,31\n(Level I)\nLowering the systolic blood pressure by 10mmHg is associa"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 65,
+          "cosine_distance": 0.3895,
+          "excerpt": "Strokeis a preventabledisease andmaybeattributedtomodifiableandnon-modifiable risk\nfactors.\n2. Modifiablerisk factorsarethefocusof primaryprevention andcan beclusteredinto threemain\ngroupsi.e.\na) Lifestyle riskfactors,i.e.,smoking, physical inactivity, and unh"
+        },
+        {
+          "source": "WHO_Stroke_Fact_Sheet.pdf",
+          "page": 1,
+          "cosine_distance": 0.4008,
+          "excerpt": "©\nStroke\n19 December 2025 Reading time: 5 min (1231 words)|\nاﻟﻌرﺑﯾﺔ 中⽂ Français Русский Español\nKey facts\nIn 2021, stroke was the third leading cause of death and disability globally, with an estimated\n93.8 million cases.\nIn 2021, there were 11.9 million new c"
+        },
+        {
+          "source": "CDC_Vital_Signs_Stroke_2017.pdf",
+          "page": 2,
+          "cosine_distance": 0.4069,
+          "excerpt": "Strokes are common and preventable. ■ Stroke is the 5th leading cause of death and a leading cause of serious, long-term disability, with an estimated cost of $34 billion annually. ■ 1 in 20 adult deaths are due to stroke. Many of these deaths are preventable."
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "type": "in_domain",
+      "target_topic": "Global burden & symptoms (WHO Stroke Fact Sheet)",
+      "question": "What are the main symptoms of a stroke and its global impact according to the WHO?",
+      "answer": "**Global Impact of Stroke (According to the WHO):**\n* In 2021, stroke was the third leading cause of death and disability worldwide, with an estimated 93.8 million cases and 11.9 million new cases [WHO_Stroke_Fact_Sheet.pdf, Page 1].\n* The global burden measured in Disability-Adjusted Life Years (DALYs) increased from 137 million in 2000 to 160 million in 2021 [WHO_Stroke_Fact_Sheet.pdf, Page 1].\n* The lifetime risk of stroke has risen by 50% over the past 20 years, with 1 in 4 adults predicted to experience a stroke in their lifetime [WHO_Stroke_Fact_Sheet.pdf, Page 1].\n\n**Main Symptoms of Stroke:**\n* While specific symptoms are **not mentioned in the provided WHO fact sheet**, the clinical practice guidelines describe that patients typically experience a sudden or rapid onset of focal neurological symptoms (or stepwise/waxing and waning onset), including [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 42]:\n  * Weakness (often first recognized upon waking) [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 42]\n  * Hemiparesis or hemiplegia [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 42]\n  * Aphasia [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 42]\n  * Hemisensory loss or disturbance [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 42]\n  * Homonymous hemianopia [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 42]\n  * Parietal lobe dysfunction (such as astereognosis, agraphaesthesia, impaired two-point discrimination, sensory and visual inattention, left-right dissociation, and acalculia) [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 42].",
+      "sources": [
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 42,
+          "cosine_distance": 0.319,
+          "excerpt": "42\nDIAGNOSIS AND INITIAL ASSESSMENT\n3.1 General Aim\nIn general, the diagnosis of stroke is made by evaluating and analysing information derived from a\ngood history and physical examination and is supplemented with selected diagnostic tests. Due to\nthenatureoft"
+        },
+        {
+          "source": "WHO_Stroke_Fact_Sheet.pdf",
+          "page": 5,
+          "cosine_distance": 0.3236,
+          "excerpt": "national burden of\nstroke and its risk factors, 1990–2021: a systematic analysis for the Global Burden of\nDisease Study 2021. The Lancet Neurology. 18 September 2024. doi: 10.1016/S1474-\n4422(24)00369-7.\nResolution WHA79.10: Reducing the burden of stroke: stre"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 37,
+          "cosine_distance": 0.3455,
+          "excerpt": "37\nEPIDEMIOLOGY, DEFINITION AND CLASSIFICATION OF STROKE\n1.1 Epidemiology of Stroke\nStroke is a major cause of mortality and disability in many countries, including Malaysia. Global\nstrokeestimatesstudyreportedthat,in2013,therewereapproximately25.7millionstrok"
+        },
+        {
+          "source": "WHO_Stroke_Fact_Sheet.pdf",
+          "page": 1,
+          "cosine_distance": 0.3491,
+          "excerpt": "©\nStroke\n19 December 2025 Reading time: 5 min (1231 words)|\nاﻟﻌرﺑﯾﺔ 中⽂ Français Русский Español\nKey facts\nIn 2021, stroke was the third leading cause of death and disability globally, with an estimated\n93.8 million cases.\nIn 2021, there were 11.9 million new c"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 18,
+          "cosine_distance": 0.363,
+          "excerpt": "type, location, and the extent of the affected brain\ntissues.\n3. A full neurological examination, including the patient’s conscious level and tests of higher mental\nfunction is mandatory.\n4. Stroke mimicscommonly confound the clinical diagnosis of stroke.\nChap"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 7,
+          "cosine_distance": 0.3654,
+          "excerpt": "7\nTABLE OF CONTENTS\nChapter Title Page\n- STATEMENT OFINTENT REVIEWAND UPDATE OFTHE GUIDELINE 3\n- MEMBER OFTHE EXPERTPANELS 4-5\n- EXTERNAL REVIEWERS 6\n- TABLEOFCONTENTS 7\n- RATIONALE, OBJECTIVESAND PROCESS OFGUIDELINE DEVELOPMENT 8-11\n- KEYTOEVIDENCE STATEMENTS"
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "type": "in_domain",
+      "target_topic": "Patient-doctor discussion topics (ASA Discussion Guide)",
+      "question": "What key questions or risk factors should a patient discuss with their doctor to prevent a stroke?",
+      "answer": "Based on the provided documents, patients can work with their healthcare team to prevent a stroke by discussing the following key questions, topics, and risk factors:\n\n### **Key Discussion Topics and Questions**\n* **Identify personal risk:** Work with a healthcare professional to identify personal stroke risk and learn how to manage it [ASA_Preventing_Stroke_Discussion_Guide.pdf, Page 1].\n* **Starter questions to ask or discuss:**\n  * What is a stroke, what are the different types, and how can one be recognized? [ASA_Preventing_Stroke_Discussion_Guide.pdf, Page 1]\n  * Why is timing critical when responding to and treating a stroke? [ASA_Preventing_Stroke_Discussion_Guide.pdf, Page 1]\n  * What risk factors are associated with a stroke (including controllable medical and lifestyle factors vs. uncontrollable factors)? [ASA_Preventing_Stroke_Discussion_Guide.pdf, Page 1]\n  * What small changes can be implemented in daily life to reduce stroke risk? [ASA_Preventing_Stroke_Discussion_Guide.pdf, Page 1]\n* **Treatment plans and medications:**\n  * Discuss treatment plans regularly and bring a list of questions to appointments [CDC_Preventing_Stroke.pdf, Page 2].\n  * Discuss treatment options and lifestyle changes (such as physical activity and healthier foods) to manage blood sugar if diagnosed with diabetes [CDC_Preventing_Stroke.pdf, Page 2].\n  * Clarify medication instructions and ask questions before stopping or changing medicines for heart disease, high cholesterol, high blood pressure, or diabetes [CDC_Preventing_Stroke.pdf, Page 2].\n  * If a stroke or transient ischemic attack (TIA) has already occurred, discuss a secondary prevention plan that may include medicine, surgery, and lifestyle adjustments [CDC_Preventing_Stroke.pdf, Page 2].\n\n---\n\n### **Key Risk Factors to Discuss and Manage**\n* **Metabolic and Medical Conditions:**\n  * High blood pressure / high systolic blood pressure [CDC_Preventing_Stroke.pdf, Page 2; MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19; CDC_Vital_Signs_Stroke_2017.pdf, Page 2].\n  * High cholesterol [CDC_Preventing_Stroke.pdf, Page 2; MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19; CDC_Vital_Signs_Stroke_2017.pdf, Page 2].\n  * Diabetes / high fasting blood glucose [CDC_Preventing_Stroke.pdf, Page 2; MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19; CDC_Vital_Signs_Stroke_2017.pdf, Page 2].\n  * Heart conditions such as coronary artery disease or atrial fibrillation (irregular heartbeat) [CDC_Preventing_Stroke.pdf, Page 2].\n  * High BMI / obesity [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19; CDC_Vital_Signs_Stroke_2017.pdf, Page 2].\n  * Low estimated glomerular filtration rate (eGFR) [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* **Lifestyle Factors:**\n  * Smoking [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n  * Physical inactivity [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19; CDC_Preventing_Stroke.pdf, Page 2].\n  * Unhealthy eating habits [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19; CDC_Preventing_Stroke.pdf, Page 2].\n* **Environmental Factors:**\n  * Air pollution and lead exposure [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].\n* **Uncontrollable / Non-modifiable Factors:**\n  * Both non-modifiable and uncontrollable risk factors contribute to stroke risk and can be evaluated with a doctor [ASA_Preventing_Stroke_Discussion_Guide.pdf, Page 1; MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 19].",
+      "sources": [
+        {
+          "source": "ASA_Preventing_Stroke_Discussion_Guide.pdf",
+          "page": 1,
+          "cosine_distance": 0.2861,
+          "excerpt": "Discussion starter questions: 1. Do you know someone who has survived a stroke?\n2. How can you recognize a stroke when it happens? 3. What is a stroke?\n4. What are the different types of strokes?\n5. Why is timing so important when responding to and treating st"
+        },
+        {
+          "source": "CDC_Preventing_Stroke.pdf",
+          "page": 2,
+          "cosine_distance": 0.3601,
+          "excerpt": "that you get tested. If you have diabetes, check your blood sugar\nlevels regularly.\nTalk with your health care team about treatment options. Your doctor may recommend certain lifestyle changes, such as getting more physical\nactivity or choosing healthier foods"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 19,
+          "cosine_distance": 0.3896,
+          "excerpt": "19\nChapter 5: Prevention of Stroke\n1. Stroke is a preventable disease and may be attributed to modifiable and non-modifiable risk factors.\n2. Modifiable risk factors are the focus of primary prevention and can be clustered into three main\ngroups i.e.\na) Lifest"
+        },
+        {
+          "source": "CDC_Preventing_Stroke.pdf",
+          "page": 2,
+          "cosine_distance": 0.4033,
+          "excerpt": "a list of questions to your appointments. Learn how to find the right doctor for you  from the \"Live to the Beat\" campaign.\nIf you've already had a stroke or transient ischemic attack (TIA), your health care team will work with you to prevent further strokes."
+        },
+        {
+          "source": "CDC_Vital_Signs_Stroke_2017.pdf",
+          "page": 2,
+          "cosine_distance": 0.4052,
+          "excerpt": "Strokes are common and preventable. ■ Stroke is the 5th leading cause of death and a leading cause of serious, long-term disability, with an estimated cost of $34 billion annually. ■ 1 in 20 adult deaths are due to stroke. Many of these deaths are preventable."
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 7,
+          "cosine_distance": 0.4231,
+          "excerpt": "7\nTABLE OF CONTENTS\nChapter Title Page\n- STATEMENT OFINTENT REVIEWAND UPDATE OFTHE GUIDELINE 3\n- MEMBER OFTHE EXPERTPANELS 4-5\n- EXTERNAL REVIEWERS 6\n- TABLEOFCONTENTS 7\n- RATIONALE, OBJECTIVESAND PROCESS OFGUIDELINE DEVELOPMENT 8-11\n- KEYTOEVIDENCE STATEMENTS"
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "type": "in_domain",
+      "target_topic": "Acute ischaemic stroke management (MOH Malaysia CPG 2020)",
+      "question": "According to the MOH Malaysia ischaemic stroke guideline, what are the key recommendations for acute ischaemic stroke assessment or thrombolysis?",
+      "answer": "Based on the MOH Malaysia Clinical Practice Guideline (CPG) for Ischaemic Stroke (2020), the key recommendations for acute ischaemic stroke assessment and thrombolysis include:\n\n### **Initial Clinical Assessment and Diagnosis**\n* **General Diagnosis:** The diagnosis of stroke is established by evaluating and analysing information from a thorough history, physical examination, and selected diagnostic tests [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 18].\n* **Neurological Examination:** A full neurological examination—including the patient’s conscious level and tests of higher mental function—is mandatory [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 18].\n* **Emergency Department (ED) Evaluation:** All patients presenting to an ED with suspected acute stroke must receive immediate clinical evaluation and investigations to establish the diagnosis and determine eligibility for intravenous thrombolytic therapy and/or endovascular treatment (EVT) [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Screening Tools:** Clinical screening tools such as FAST or BE-FAST can be beneficially used by ED staff to identify stroke [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Initial ED Stabilization:** ED staff should rapidly evaluate airway, breathing, and circulation (ABC) and manage them accordingly [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Blood Glucose:** All patients with suspected acute stroke should have their blood glucose concentration checked upon arrival at the ED, and hypoglycaemia must be corrected immediately [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Stroke Severity Assessment:** A standardized stroke severity scale, such as the National Institutes of Health Stroke Scale (NIHSS), should be used to assess stroke severity in the ED [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].\n* **Swallowing & Physiological Management:** Patients should have swallowing ability screened as early as possible after arrival [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70]. Supplemental oxygen should only be given if oxygen saturation drops below 95%, and blood pressure (hypotension/hypertension) should be identified and managed appropriately [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70].\n\n---\n\n### **Imaging and Thrombolysis Recommendations**\n* **Rapid Transport Window:** Stroke patients from pre-hospital care (PHC) with positive signs of stroke within the 4.5-hour time window for medical thrombolytic therapy should be rapidly transported to an acute stroke-ready hospital [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 72].\n* **Immediate Neuroimaging:** All patients with suspected stroke who are candidates for intravenous thrombolysis and/or EVT should undergo at least a CT scan immediately; all other suspected stroke patients should receive an urgent CT-brain [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72]. In most cases, a non-contrast CT (NCCT) brain provides the necessary information for acute management decisions [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70].\n* **Qualified Interpretation:** Interpretation of acute stroke imaging for thrombolysis decisions should only be performed by healthcare professionals who have received appropriate training [MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf, Page 70, Page 72].",
+      "sources": [
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 11,
+          "cosine_distance": 0.256,
+          "excerpt": "11\nType of Study\n Systematicreview andmeta-analysis\n Randomisedcontrolled studies\n Cohortstudies\nTarget Group:\nThese guidelines are developed for all healthcare providers involved in the management of\nischaemicstrokein adults.\nTarget Population:\nTheseguidel"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 8,
+          "cosine_distance": 0.2577,
+          "excerpt": "8\nRationale\nAcute ischaemic stroke continues to be a major cause of morbidity and is currently the third leading\ncause of mortality in Malaysia. With current advancement, timely intervention, and early reperfusion\neither via medical thrombolysis or endovascula"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 18,
+          "cosine_distance": 0.2906,
+          "excerpt": "18\nKEY RECOMMENDATIONS OF STROKE CPG 2020\nChapter 1: Epidemiology, Definition and Classification Of Stroke\n1. Stroke is a majorcause of mortality and morbidity, and in Malaysia, stroke is the third leading cause\nof mortality.\n2. Ischaemic stroke is the most co"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 123,
+          "cosine_distance": 0.3043,
+          "excerpt": "123\nQUALITY ASSURANCE\nStrokeCareQualityMeasurestoMonitorforHospitalsprovidingThrombolysisand/orThrombectomy\nServices in Malaysia 1-11\nStroke Care Quality Minimal measures\n1 PercentageofIschemic Stroke(IS)patientsreceiving IVThrombolytic therapy (IVrt-PA),<35 m"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 72,
+          "cosine_distance": 0.3074,
+          "excerpt": "72\nAll strokepatients from PHC with positive signs of strokewithin the\n4.5-hour timewindow for medical thrombolytic therapy should be\ntransported rapidly toan acute strokeready hospital.\nTitrated dose of oxygenshould be delivered to strokepatients with\nanoxyge"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 70,
+          "cosine_distance": 0.3146,
+          "excerpt": "70\n7.2 Emergency Department Management\n7.2.1 ED Evaluation\nRecommendation: All patients presenting to an ED with suspected acute stroke must have\nimmediate clinical evaluation and investigations to establish the diagnosis and to determine the\neligibilityforint"
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "type": "out_of_domain",
+      "target_topic": "Hallucination resistance check (should say I don't know)",
+      "question": "What is the recipe for baking a chocolate cake?",
+      "answer": "I don't know.",
+      "sources": [
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 11,
+          "cosine_distance": 0.8841,
+          "excerpt": "educating them on the\nimportance of seeking early medical attention when they developed symptoms suggestive\nofstroke.\n Continuous medical education and training of healthcare providers on the importance of\ntimely reperfusion and appropriate management of pati"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 39,
+          "cosine_distance": 0.8874,
+          "excerpt": "39\nclassificationsystemisfurthersubclassifiedto Stop-Stroke Study TOAST (SSS-TOAST)which\nis morespecificusing algorithms.10\nIII. The Causative Classification Systems (CCS) is a web-based system which uses multiple\nsources of clinical data and is highly depende"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 75,
+          "cosine_distance": 0.8904,
+          "excerpt": "of acute ischaemic stroke does not provide\nbenefit in terms of functional outcome, death, or improvement in final neurological deficit, but\nsignificantlyincreasedthenumberofhypoglycaemic episodes.25\nRecommendation: After an acute stroke, treat hyperglycaemia t"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 42,
+          "cosine_distance": 0.8936,
+          "excerpt": "42\nDIAGNOSIS AND INITIAL ASSESSMENT\n3.1 General Aim\nIn general, the diagnosis of stroke is made by evaluating and analysing information derived from a\ngood history and physical examination and is supplemented with selected diagnostic tests. Due to\nthenatureoft"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 67,
+          "cosine_distance": 0.8965,
+          "excerpt": "67\n6.2.3 Imaging\nImportantimaging investigationsforsuspectedstroke patientsareshown inTable 6.3.\nTable 6.3: Imaging for Stroke Patients\nFor all suspected stroke\nChest x-ray - Mandatory\nCTbrain - Theemergencyneuroimagingscanofchoice forall patients\n- Differenti"
+        },
+        {
+          "source": "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf",
+          "page": 18,
+          "cosine_distance": 0.8979,
+          "excerpt": "type, location, and the extent of the affected brain\ntissues.\n3. A full neurological examination, including the patient’s conscious level and tests of higher mental\nfunction is mandatory.\n4. Stroke mimicscommonly confound the clinical diagnosis of stroke.\nChap"
+        }
+      ]
+    }
+  ]
+}
