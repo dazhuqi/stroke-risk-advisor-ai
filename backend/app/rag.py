@@ -82,6 +82,9 @@ def load_pdf_documents(docs_dir: Path = DOCS_DIR) -> tuple[list[Document], list[
         total_words = 0
 
         for page_num, page in enumerate(reader.pages, start=1):
+            # skip reference(voice)
+            if pdf_path.name == "MOH_Malaysia_CPG_Ischaemic_Stroke_2020.pdf" and page_num >= 130:
+                continue
             text = (page.extract_text() or "").strip()
             if not text:
                 continue
