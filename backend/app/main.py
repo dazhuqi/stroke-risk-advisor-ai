@@ -1,16 +1,26 @@
-from typing import Literal
+from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from app.agent import run_stroke_agent
+from app.database import (
+    check_db_connection,
+    count_assessments,
+    list_assessments,
+    log_interaction,
+)
 from app.predictor import load_model_bundle, predict_stroke
 from app.rag import ask_rag, get_document_store
 
 app = FastAPI(
     title="Stroke Risk Advisor AI API",
-    description="FastAPI backend serving the stroke risk ML model and Haystack+Chroma RAG pipeline.",
-    version="0.1.0",
+    description=(
+        "FastAPI backend integrating the stroke risk ML model, Haystack+Chroma RAG pipeline, "
+        "Haystack AI Agent, and MongoDB persistence."
+    ),
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -87,21 +97,50 @@ class RAGQueryResponse(BaseModel):
     sources: list[RAGSourceItem]
 
 
+class AgentChatRequest(BaseModel):
+    message: str = Field(
+        default="Please assess this patient's stroke risk, provide guideline-backed prevention advice, and save the assessment record.",
+        min_length=3,
+        max_length=2000,
+    )
+    patient_data: StrokePredictionRequest | None = None
+
+
+class ToolTraceItem(BaseModel):
+    tool: str
+    arguments: dict[str, Any]
+    result_preview: str
+    error: bool
+
+
+class AgentChatResponse(BaseModel):
+    answer: str
+    tool_trace: list[ToolTraceItem]
+    prediction: dict[str, Any] | None = None
+    saved_record_id: str | None = None
+
+
 @app.get("/health")
 def health_check() -> dict[str, object]:
     _, metadata = load_model_bundle()
     doc_count = get_document_store().count_documents()
+    mongo_ok = check_db_connection()
     return {
         "status": "ok",
         "model_loaded": metadata.get("model_name", "unknown"),
         "rag_chunks_indexed": doc_count,
+        "mongodb_connected": mongo_ok,
+        "saved_assessments": count_assessments() if mongo_ok else 0,
     }
 
 
 @app.post("/predict", response_model=StrokePredictionResponse)
 def predict_endpoint(payload: StrokePredictionRequest) -> dict[str, object]:
     try:
-        return predict_stroke(payload.model_dump())
+        req_dict = payload.model_dump()
+        res = predict_stroke(req_dict)
+        log_interaction("/predict", req_dict, res)
+        return res
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
@@ -109,8 +148,31 @@ def predict_endpoint(payload: StrokePredictionRequest) -> dict[str, object]:
 @app.post("/rag/query", response_model=RAGQueryResponse)
 def rag_query_endpoint(payload: RAGQueryRequest) -> dict[str, object]:
     try:
-        return ask_rag(question=payload.question, top_k=payload.top_k)
+        res = ask_rag(question=payload.question, top_k=payload.top_k)
+        log_interaction("/rag/query", payload.model_dump(), res)
+        return res
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.post("/agent/chat", response_model=AgentChatResponse)
+def agent_chat_endpoint(payload: AgentChatRequest) -> dict[str, object]:
+    try:
+        patient_dict = payload.patient_data.model_dump() if payload.patient_data else None
+        res = run_stroke_agent(user_message=payload.message, patient_data=patient_dict)
+        log_interaction("/agent/chat", payload.model_dump(), res)
+        return res
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.get("/records")
+def get_records_endpoint(limit: int = Query(default=20, ge=1, le=100)) -> dict[str, Any]:
+    if not check_db_connection():
+        raise HTTPException(status_code=503, detail="MongoDB is not reachable.")
+    records = list_assessments(limit=limit)
+    return {"count": len(records), "records": records}
