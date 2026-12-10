@@ -41,7 +41,10 @@ RAG_PROMPT_TEMPLATE = [
         "Answer the user's question using ONLY the provided context passages. "
         "Cite the exact source document filename and page number in brackets, "
         "for example [WHO_Stroke_Fact_Sheet.pdf, Page 1], for every key claim. "
-        "If the answer is not present in the context, respond exactly with: \"I don't know.\""
+        "If the context only covers part of the question, answer the covered parts with citations "
+        "and briefly note which part is not mentioned in the provided documents. "
+        "Only if the context contains no relevant information to answer the question, "
+        "respond exactly with: \"I don't know.\""
     ),
     ChatMessage.from_user(
         """Context:
