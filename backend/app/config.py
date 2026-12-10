@@ -26,3 +26,5 @@ GEMINI_MODELS = [
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "stroke_advisor")
+SELF_API_URL = os.getenv("SELF_API_URL", "http://127.0.0.1:8000")
